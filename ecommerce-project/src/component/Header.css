@@ -1,0 +1,177 @@
+Navbar Base Styles
+.navbar {
+  background: #111;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Layout Container */
+.nav-container {
+  display: flex;
+  justify-content: space-between; /* ensures logo left, links right */
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Logo on Left */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.store-icon {
+  font-size: 1.8rem;
+  color: #f2b705;
+}
+
+.nav-logo h2 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+/* Right Section (links + hamburger) */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active,
+.nav-links li a.active .icon {
+  color: #f2b705;
+}
+
+
+.icon {
+  font-size: 1.2rem;
+}
+
+/* Hamburger Menu (Hidden on Desktop) */
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #f2b705;
+}
+
+/* Responsive: Mobile View */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    flex-direction: column;
+    width: 100%;
+    background: #111;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    transition: left 0.3s ease;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-right {
+    gap: 1rem;
+  }
+}
+
+.user-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.icon {
+  font-size: 24px;
+  color: white;
+  transition: color 0.2s;
+}
+
+.icon:hover {
+  color: #f2b705; /* subtle hover effect */
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 110%; /* slightly below the icon */
+  right: 0;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  min-width: 150px;
+  z-index: 100;
+  padding: 8px 0;
+  transition: opacity 0.2s, transform 0.2s;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.dropdown.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  display: block;
+  padding: 10px 20px;
+  color: #333;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+}
+
+.logout-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 20px;
+  font-weight: 500;
+  color: #e74c3c;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  color: red;
+}
